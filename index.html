@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Строчка: найди ошибку в решении уравнения</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="btnLogo">Строчка</button>
+    <span id="place"></span>
+  </header>
+  <main>
+    <!-- Выбор класса -->
+    <section id="start" hidden>
+      <h1>Найди строку, где решение сломалось</h1>
+      <p class="lead">Решай уравнение как в тетради. Строчка проверит каждый шаг и объяснит ошибку, но ответ не подскажет.</p>
+      <h2>В каком ты классе?</h2>
+      <div class="grades">
+        <button data-grade="5">5</button>
+        <button data-grade="6">6</button>
+        <button data-grade="7">7</button>
+      </div>
+    </section>
+
+    <!-- Главная -->
+    <section id="home" hidden>
+      <h1 id="homeTitle"></h1>
+      <div class="steps">
+        <button id="btnBefore"><b>Проверка до</b><span id="infoBefore"></span></button>
+        <button id="btnTrain"><b>Тренировка</b><span id="infoTrain"></span></button>
+        <button id="btnAfter"><b>Проверка после</b><span id="infoAfter"></span></button>
+      </div>
+      <form id="ownForm">
+        <label for="own">Своё уравнение, например из домашки</label>
+        <div class="field">
+          <input id="own" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="2(x − 3) = 5x + 9">
+          <button>Решать</button>
+        </div>
+        <p id="ownError" class="bad" aria-live="polite"></p>
+      </form>
+      <h2>Где я ошибаюсь</h2>
+      <div id="profile"></div>
+      <button id="btnReset" class="quiet">Начать с начала</button>
+    </section>
+
+    <!-- Решение по строкам -->
+    <section id="solve" hidden>
+      <p id="skill" class="note"></p>
+      <ol id="lines"></ol>
+      <form id="lineForm">
+        <label for="lineInput">Следующая строка</label>
+        <div class="field">
+          <input id="lineInput" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button>Проверить</button>
+        </div>
+      </form>
+      <div class="keys"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="actions">
+        <button id="btnCopy" class="quiet">Скопировать прошлую строку</button>
+        <button id="btnShow" class="quiet" hidden>Показать верный шаг</button>
+      </div>
+      <button id="btnNext" class="main wide" hidden>Дальше</button>
+    </section>
+
+    <!-- Проверка до и после -->
+    <section id="test" hidden>
+      <p id="testCount" class="note"></p>
+      <p id="testEquation"></p>
+      <form id="testForm">
+        <label for="testInput">Реши на листочке и впиши только ответ</label>
+        <div class="field">
+          <b>x =</b>
+          <input id="testInput" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button>Ответить</button>
+        </div>
+        <p id="testError" class="bad" aria-live="polite"></p>
+      </form>
+      <button id="btnSkip" class="quiet">Не знаю</button>
+    </section>
+
+    <!-- Итог проверки -->
+    <section id="result" hidden>
+      <h1 id="resultTitle"></h1>
+      <p id="resultText" class="lead"></p>
+      <div id="compare"></div>
+      <button id="btnHome" class="main wide">Дальше</button>
+    </section>
+  </main>
+  <script src="math.js"></script>
+  <script src="checker.js"></script>
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
